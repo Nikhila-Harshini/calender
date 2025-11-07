@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; padding: 24px; }
+    .card { max-width: 600px; margin: 0 auto; }
+    pre { background:#f8f8f8; padding:12px; border-radius:6px; }
+    form { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 th:text="${monthName} + ' ' + ${year}">Calendar</h1>
+    <form method="get" th:action="@{/month}">
+      <label>Month: <input name="month" type="number" min="1" max="12" th:value="${month}" /></label>
+      <label>Year: <input name="year" type="number" th:value="${year}" /></label>
+      <button type="submit">Show</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Sun</th>
+          <th>Mon</th>
+          <th>Tue</th>
+          <th>Wed</th>
+          <th>Thu</th>
+          <th>Fri</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="row : ${matrix}">
+          <td th:each="cell : ${row}" th:text="${cell == 0} ? '' : ${cell}" th:classappend="${cell == 0} ? ' empty' : ''">1</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
